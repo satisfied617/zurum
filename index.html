@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>주름 때문이야 - 멋진 씨의 웃음 찾기</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Gaegu', cursive;
+            background-color: #eef2f5;
+        }
+
+        /* 그림책 배경 패턴 느낌 */
+        .book-pattern {
+            background-color: #b0c4de; /* 연한 파란색 바탕 */
+            background-image: 
+                radial-gradient(#ffffff40 2px, transparent 2px),
+                radial-gradient(#ffffff40 2px, transparent 2px);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+
+        /* 캐릭터 기본 얼굴 형태 */
+        .face-base {
+            background-color: #dbab6b; /* 피부색 */
+            border-radius: 45% 45% 40% 40%;
+            box-shadow: inset -10px -10px 20px rgba(186, 139, 81, 0.4);
+        }
+
+        /* 볼터치 */
+        .blush {
+            background: radial-gradient(circle, rgba(230,90,70,0.5) 0%, transparent 60%);
+        }
+
+        /* 입모양 트랜지션 */
+        .mouth-sad {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #362721;
+            border-radius: 50%;
+            background-color: #7a5843;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .mouth-happy {
+            width: 48px;
+            height: 24px;
+            border: none;
+            border-bottom: 5px solid #362721;
+            border-radius: 0 0 40px 40px;
+            background-color: transparent;
+            transform: translateY(4px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* 체크무늬 모자 패턴 */
+        .hat-plaid {
+            background: 
+                repeating-linear-gradient(45deg, transparent, transparent 15px, rgba(100,80,50,0.5) 15px, rgba(100,80,50,0.5) 30px),
+                repeating-linear-gradient(-45deg, transparent, transparent 15px, rgba(80,100,50,0.4) 15px, rgba(80,100,50,0.4) 30px),
+                #cfb98e; /* 바탕색 */
+        }
+
+        /* 사라지는 애니메이션 효과들 */
+        .vanish-up {
+            transform: translateY(-100px) rotate(-10deg) scale(1.1);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .vanish-fade {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .vanish-down {
+            transform: translateY(50px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* 애니메이션 트랜지션 속도 */
+        .transition-slow { transition: all 0.8s ease-in-out; }
+
+        @keyframes bounce-joy {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .animate-bounce-joy { animation: bounce-joy 1.5s infinite ease-in-out; }
+    </style>
+</head>
+<body class="p-4 md:p-8 flex justify-center items-center min-h-screen">
+    <div class="w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden border-4 border-gray-200">
+        
+        <!-- 게임 화면 영역 (그림책 표지 스타일) -->
+        <div class="relative w-full h-[450px] book-pattern overflow-hidden flex justify-center items-end pt-12">
+            
+            <!-- 제목 텍스트 (그림책 느낌) -->
+            <div class="absolute top-6 w-full text-center z-30">
+                <h1 class="text-5xl font-bold text-[#4a3b32] tracking-widest drop-shadow-md" style="text-shadow: 2px 2px 0px rgba(255,255,255,0.7);">주름 때문이야</h1>
+            </div>
+
+            <!-- 캐릭터 컨테이너 -->
+            <div id="character" class="relative w-[320px] h-[360px] flex justify-center items-end transition-transform duration-500">
+                
+                <!-- 옷 (갈색 셔츠) -->
+                <div class="absolute bottom-0 w-[120%] h-[120px] bg-[#a65d35] rounded-t-[60px] border-t-4 border-[#824422] z-0">
+                    <!-- 멜빵/셔츠 라인 -->
+                    <div class="absolute left-1/4 w-1.5 h-full bg-[#5c2f18]"></div>
+                    <div class="absolute right-1/4 w-1.5 h-full bg-[#5c2f18]"></div>
+                    <div class="absolute left-1/2 -translate-x-1/2 w-0.5 h-full bg-[#5c2f18]"></div>
+                    <!-- 단추 -->
+                    <div class="absolute left-1/2 -translate-x-1/2 top-4 w-3 h-3 bg-[#e8c066] rounded-full border-2 border-[#824422]"></div>
+                    <div class="absolute left-1/2 -translate-x-1/2 top-12 w-3 h-3 bg-[#e8c066] rounded-full border-2 border-[#824422]"></div>
+                    
+                    <!-- 옷깃(카라) -->
+                    <div class="absolute top-0 left-1/2 -translate-x-full w-24 h-16 bg-[#8a4a26]" style="clip-path: polygon(0 0, 100% 0, 70% 100%, 0% 80%);"></div>
+                    <div class="absolute top-0 right-1/2 translate-x-full w-24 h-16 bg-[#8a4a26]" style="clip-path: polygon(0 0, 100% 0, 100% 80%, 30% 100%);"></div>
+                </div>
+
+                <!-- 머리통 -->
+                <div class="absolute bottom-[60px] w-[280px] h-[240px] face-base z-10 flex justify-center">
+                    
+                    <!-- 귀 -->
+                    <div class="absolute -left-6 top-10 w-16 h-20 bg-[#545559] rounded-l-[40px] rounded-r-lg -z-10 rotate-[15deg]"></div>
+                    <div class="absolute -right-6 top-10 w-16 h-20 bg-[#545559] rounded-r-[40px] rounded-l-lg -z-10 -rotate-[15deg]"></div>
+
+                    <!-- 볼터치 -->
+                    <div class="absolute left-4 top-20 w-24 h-24 blush rounded-full"></div>
+                    <div class="absolute right-4 top-20 w-24 h-24 blush rounded-full"></div>
+
+                    <!-- SVG 주름 (가장 중요!) -->
+                    <svg id="wrinkles" class="absolute top-0 left-0 w-full h-full pointer-events-none transition-slow z-20" viewBox="0 0 280 240">
+                        <!-- 선 색상을 피부색보다 진한 톤으로 설정 -->
+                        <g stroke="#bd8c51" stroke-width="3.5" fill="none" stroke-linecap="round">
+                            <!-- 이마 주름 -->
+                            <path d="M 100 30 Q 140 20 180 30" />
+                            <path d="M 110 45 Q 140 35 170 45" />
+                            <path d="M 130 55 Q 140 60 150 55" />
+                            
+                            <!-- 왼쪽 축 처진 주름 (턱살) -->
+                            <path d="M 25 100 Q 20 180 60 230" />
+                            <path d="M 45 110 Q 40 170 80 215" />
+                            <path d="M 65 120 Q 60 160 90 190" />
+                            
+                            <!-- 오른쪽 축 처진 주름 (턱살) -->
+                            <path d="M 255 100 Q 260 180 220 230" />
+                            <path d="M 235 110 Q 240 170 200 215" />
+                            <path d="M 215 120 Q 220 160 190 190" />
+
+                            <!-- 눈 밑 주름 -->
+                            <path d="M 50 115 Q 70 125 90 110" />
+                            <path d="M 190 110 Q 210 125 230 115" />
+
+                            <!-- 턱 밑 주름 -->
+                            <path d="M 110 235 Q 140 250 170 235" />
+                            <path d="M 125 220 Q 140 230 155 220" />
+                        </g>
+                    </svg>
+
+                    <!-- 주둥이 (가운데 튀어나온 부분) -->
+                    <div class="absolute bottom-4 w-[90px] h-[110px] bg-[#b38e60] rounded-[50%_50%_45%_45%] flex flex-col items-center z-20 shadow-sm">
+                        <!-- 코 -->
+                        <div class="w-[34px] h-[26px] bg-[#362721] rounded-[50%] mt-3"></div>
+                        <!-- 인중 라인 -->
+                        <div class="w-[2px] h-[20px] bg-[#362721] mt-1"></div>
+                        <!-- 입 -->
+                        <div id="mouth" class="mouth-sad mt-1"></div>
+                    </div>
+
+                    <!-- 눈 (가장 놀란 표정) -->
+                    <div class="absolute left-[60px] top-[75px] w-[40px] h-[40px] bg-white border-[3px] border-[#a88252] rounded-full flex justify-center items-center z-10 shadow-inner">
+                        <div class="w-2.5 h-2.5 bg-black rounded-full"></div>
+                    </div>
+                    <div class="absolute right-[60px] top-[75px] w-[40px] h-[40px] bg-white border-[3px] border-[#a88252] rounded-full flex justify-center items-center z-10 shadow-inner">
+                        <div class="w-2.5 h-2.5 bg-black rounded-full"></div>
+                    </div>
+
+                    <!-- 안경 -->
+                    <div id="glasses" class="absolute top-[65px] w-[180px] h-[55px] transition-slow z-30">
+                        <!-- 왼쪽 렌즈 테 -->
+                        <div class="absolute left-0 w-[75px] h-full border-t-[3px] border-l-[3px] border-b-[3px] border-[#362721] rounded-[10px_0_30px_30px]" style="border-right: 3px solid #362721;"></div>
+                        <!-- 오른쪽 렌즈 테 -->
+                        <div class="absolute right-0 w-[75px] h-full border-t-[3px] border-r-[3px] border-b-[3px] border-[#362721] rounded-[0_10px_30px_30px]" style="border-left: 3px solid #362721;"></div>
+                        <!-- 안경 코받침 연결 -->
+                        <div class="absolute top-2 left-[75px] w-[30px] h-[3px] bg-[#362721]"></div>
+                        <!-- 안경 다리 -->
+                        <div class="absolute top-2 -left-[20px] w-[20px] h-[3px] bg-[#362721] -rotate-12"></div>
+                        <div class="absolute top-2 -right-[20px] w-[20px] h-[3px] bg-[#362721] rotate-12"></div>
+                    </div>
+
+                    <!-- 체크무늬 모자 -->
+                    <div id="hat" class="absolute -top-[45px] w-[280px] h-[80px] transition-slow z-40 origin-bottom-left">
+                        <!-- 모자 빵모양 몸통 -->
+                        <div class="w-[260px] mx-auto h-[60px] hat-plaid rounded-[100px_100px_0_0] border-[3px] border-[#4a3b2c] overflow-hidden relative">
+                            <!-- 빵모자 윗단추 -->
+                            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-4 h-2 bg-[#4a3b2c] rounded-b-full"></div>
+                        </div>
+                        <!-- 모자 챙 -->
+                        <div class="absolute bottom-[10px] left-0 w-full h-[30px] bg-[#756550] rounded-[50%] border-[3px] border-[#4a3b2c] z-10"></div>
+                    </div>
+
+                    <!-- 덥수룩한 수염 (원래 설정 반영) -->
+                    <div id="beard" class="absolute -bottom-[30px] w-[280px] h-[120px] bg-[#543d2b] transition-slow z-30 pointer-events-none" style="clip-path: polygon(0 20%, 5% 0, 10% 20%, 15% 0, 20% 25%, 25% 0, 30% 20%, 35% 0, 40% 25%, 45% 0, 50% 20%, 55% 0, 60% 25%, 65% 0, 70% 20%, 75% 0, 80% 25%, 85% 0, 90% 20%, 95% 0, 100% 25%, 100% 100%, 0 100%); border-radius: 0 0 140px 140px;">
+                        <!-- 입술 주변 콧수염 파먹은 모양 -->
+                        <div class="absolute top-[-10px] left-1/2 -translate-x-1/2 w-[80px] h-[50px] bg-[#b38e60] rounded-full"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- 하단 조작 영역 -->
+        <div class="p-6 bg-white">
+            <!-- 상태 메시지 -->
+            <div id="status-box" class="text-center p-3 bg-yellow-50 rounded-xl mb-5 border-2 border-yellow-200">
+                <p id="status-text" class="text-xl font-bold text-[#8a5d3b]">1단계: 고민이 많아 꽁꽁 숨은 멋진 씨 😔</p>
+            </div>
+
+            <!-- 입력 영역 -->
+            <div id="input-area">
+                <label class="block text-gray-700 text-lg mb-2 text-center font-bold">나의 멋진 점을 자유롭게 적어주세요!</label>
+                <div class="flex flex-col gap-3">
+                    <input type="text" id="user-input" 
+                        placeholder="예: 나는 인사를 잘해서 좋아" 
+                        class="w-full px-4 py-3 border-4 border-[#b0c4de] rounded-xl text-xl focus:outline-none focus:border-[#7ca2ce] text-center shadow-inner font-bold text-gray-700">
+                    <button id="submit-btn" 
+                        class="w-full bg-[#8b6a52] hover:bg-[#735541] text-white font-bold py-3 rounded-xl text-xl shadow-[0_4px_0_#5c4534] active:shadow-[0_0px_0_#5c4534] active:translate-y-1 transition-all">
+                        마법의 칭찬 건네기 ✨
+                    </button>
+                </div>
+                <p class="text-center text-sm text-gray-500 mt-3">입력하면 멋진 씨의 고민이 하나씩 사라져요!</p>
+            </div>
+
+            <!-- 결과 영역 -->
+            <div id="success-area" class="hidden text-center py-4">
+                <h2 class="text-3xl font-bold text-green-600 mb-3 drop-shadow-sm">축하합니다! 🎉</h2>
+                <p class="text-xl text-gray-700 mb-5 font-bold leading-relaxed">자신의 멋진 점을 찾은 덕분에<br>멋진 씨도 주름을 펴고 웃게 되었어요!</p>
+                <button onclick="location.reload()" class="bg-[#eef2f5] hover:bg-gray-200 text-gray-700 border-2 border-gray-300 px-8 py-3 rounded-xl font-bold text-lg transition-colors">
+                    처음부터 다시 하기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const stages = [
+            { text: "1단계: 고민이 많아 꽁꽁 숨은 멋진 씨 😔", part: "" },
+            { text: "2단계: 덥수룩한 수염을 깎으니 시원해요! 😲", part: "beard" },
+            { text: "3단계: 모자를 벗으니 가뿐해요! 🧢", part: "hat" },
+            { text: "4단계: 안경을 벗으니 눈이 잘 보여요! 👓", part: "glasses" },
+            { text: "5단계: 내 주름까지 사랑하게 되었어요! 😁", part: "wrinkles" }
+        ];
+
+        let currentStage = 0;
+        const userInput = document.getElementById('user-input');
+        const submitBtn = document.getElementById('submit-btn');
+        const statusText = document.getElementById('status-text');
+        const mouth = document.getElementById('mouth');
+
+        submitBtn.addEventListener('click', processInput);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') processInput();
+        });
+
+        function processInput() {
+            const val = userInput.value.trim();
+            
+            if (val === "") {
+                showMessage("나의 멋진 점을 한 가지만 적어주세요!");
+                return;
+            }
+
+            currentStage++;
+            updateGame();
+            userInput.value = "";
+        }
+
+        function updateGame() {
+            const stage = stages[currentStage];
+            statusText.innerText = stage.text;
+
+            if (stage.part === "beard") {
+                document.getElementById('beard').classList.add('vanish-down');
+            } else if (stage.part === "hat") {
+                document.getElementById('hat').classList.add('vanish-up');
+            } else if (stage.part === "glasses") {
+                document.getElementById('glasses').classList.add('vanish-up');
+            } else if (stage.part === "wrinkles") {
+                // 주름 서서히 사라짐
+                document.getElementById('wrinkles').classList.add('vanish-fade');
+                // 입모양 웃는 얼굴로 변경
+                mouth.classList.remove('mouth-sad');
+                mouth.classList.add('mouth-happy');
+                // 캐릭터 기뻐서 방방 뛰기
+                document.getElementById('character').classList.add('animate-bounce-joy');
+                
+                finishGame();
+            }
+        }
+
+        function finishGame() {
+            setTimeout(() => {
+                document.getElementById('input-area').classList.add('hidden');
+                document.getElementById('success-area').classList.remove('hidden');
+                statusText.innerText = "멋진 씨의 웃음꽃이 피었습니다! 🌸";
+                statusText.parentElement.classList.replace('bg-yellow-50', 'bg-green-50');
+                statusText.parentElement.classList.replace('border-yellow-200', 'border-green-200');
+                statusText.classList.replace('text-[#8a5d3b]', 'text-green-700');
+            }, 500);
+        }
+
+        function showMessage(msg) {
+            const originalText = statusText.innerText;
+            statusText.innerText = msg;
+            statusText.style.color = "red";
+            
+            // 입력창 흔들림 효과
+            userInput.classList.add('translate-x-1');
+            setTimeout(() => userInput.classList.replace('translate-x-1', '-translate-x-1'), 100);
+            setTimeout(() => userInput.classList.replace('-translate-x-1', 'translate-x-1'), 200);
+            setTimeout(() => userInput.classList.remove('translate-x-1'), 300);
+
+            setTimeout(() => {
+                statusText.innerText = originalText;
+                statusText.style.color = "";
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
